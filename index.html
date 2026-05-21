@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>MCS Institute | Certificate Verification</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#eef1f5;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.96)),
+url("https://www.transparenttextures.com/patterns/diamond-upholstery.png");
+z-index:-1;
+}
+
+header{
+width:100%;
+padding:22px 70px;
+background:#071a35;
+border-bottom:4px solid #caa54b;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.logo img{
+width:65px;
+filter:drop-shadow(0 0 8px rgba(255,255,255,.15));
+}
+
+.logo-text h1{
+font-family:'Cinzel',serif;
+font-size:30px;
+font-weight:700;
+color:white;
+}
+
+.logo-text p{
+color:#d6d6d6;
+letter-spacing:4px;
+font-size:12px;
+margin-top:5px;
+}
+
+nav{
+display:flex;
+gap:35px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:15px;
+transition:.3s;
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-8px;
+width:0;
+height:2px;
+background:#caa54b;
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+.hero{
+padding:90px 20px 50px;
+text-align:center;
+}
+
+.hero h2{
+font-size:60px;
+font-family:'Cinzel',serif;
+color:#071a35;
+margin-bottom:25px;
+line-height:1.2;
+}
+
+.hero p{
+max-width:850px;
+margin:auto;
+line-height:2;
+font-size:18px;
+color:#555;
+}
+
+.verify-wrapper{
+width:850px;
+max-width:95%;
+margin:30px auto 60px;
+background:white;
+border:1px solid rgba(202,165,75,.45);
+border-radius:24px;
+padding:50px;
+box-shadow:
+0 20px 60px rgba(0,0,0,.08),
+0 5px 20px rgba(0,0,0,.05);
+position:relative;
+overflow:hidden;
+}
+
+.verify-wrapper::before{
+content:"";
+position:absolute;
+top:-120px;
+right:-120px;
+width:260px;
+height:260px;
+border-radius:50%;
+background:rgba(202,165,75,.06);
+}
+
+.verify-title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.verify-title h3{
+font-size:38px;
+font-family:'Cinzel',serif;
+color:#071a35;
+margin-bottom:12px;
+}
+
+.verify-title p{
+color:#666;
+font-size:16px;
+}
+
+.input-box{
+display:flex;
+gap:18px;
+}
+
+.input-box input{
+flex:1;
+height:62px;
+padding:0 22px;
+border-radius:14px;
+border:1px solid #d7d7d7;
+font-size:16px;
+outline:none;
+transition:.3s;
+background:#fafafa;
+}
+
+.input-box input:focus{
+border-color:#caa54b;
+background:white;
+box-shadow:0 0 0 4px rgba(202,165,75,.12);
+}
+
+.verify-btn{
+width:180px;
+border:none;
+border-radius:14px;
+background:#071a35;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.verify-btn:hover{
+background:#0d2b55;
+transform:translateY(-2px);
+}
+
+.result{
+display:none;
+margin-top:45px;
+border-radius:22px;
+overflow:hidden;
+border:1px solid rgba(202,165,75,.4);
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.result-top{
+background:linear-gradient(135deg,#071a35,#0d2b55);
+padding:35px;
+text-align:center;
+border-bottom:4px solid #caa54b;
+}
+
+.result-top h2{
+font-size:42px;
+color:white;
+font-family:'Cinzel',serif;
+margin-bottom:10px;
+}
+
+.result-top p{
+color:#d4b468;
+font-size:15px;
+letter-spacing:2px;
+}
+
+.result-content{
+padding:50px;
+background:white;
+}
+
+.student-name{
+text-align:center;
+margin-bottom:45px;
+}
+
+.student-name h1{
+font-family:'Cinzel',serif;
+font-size:52px;
+color:#071a35;
+margin-bottom:15px;
+}
+
+.student-name h3{
+font-size:30px;
+line-height:1.6;
+color:#222;
+font-weight:600;
+}
+
+.student-name span{
+display:block;
+margin-top:14px;
+font-size:18px;
+color:#666;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+margin-top:40px;
+}
+
+.card{
+background:#fbfbfb;
+border:1px solid #ececec;
+border-radius:16px;
+padding:24px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 25px rgba(0,0,0,.05);
+}
+
+.card small{
+display:block;
+margin-bottom:10px;
+font-size:13px;
+letter-spacing:1px;
+color:#777;
+text-transform:uppercase;
+}
+
+.card h4{
+font-size:20px;
+color:#071a35;
+line-height:1.6;
+}
+
+.success-box{
+margin-top:45px;
+padding:35px;
+border-radius:18px;
+background:#f7fafc;
+border-left:6px solid #caa54b;
+line-height:2;
+font-size:17px;
+color:#444;
+}
+
+.success-box strong{
+color:#071a35;
+}
+
+.go-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+margin-top:35px;
+width:220px;
+height:58px;
+background:#071a35;
+color:white;
+text-decoration:none;
+border-radius:14px;
+font-weight:600;
+transition:.3s;
+}
+
+.go-btn:hover{
+background:#0d2b55;
+transform:translateY(-2px);
+}
+
+.error-box{
+display:none;
+margin-top:30px;
+padding:20px;
+border-radius:14px;
+background:#fff4f4;
+border:1px solid #ffcccc;
+color:#b00020;
+font-size:16px;
+text-align:center;
+}
+
+footer{
+margin-top:80px;
+background:#071a35;
+padding:45px 20px;
+text-align:center;
+color:white;
+}
+
+footer h3{
+font-family:'Cinzel',serif;
+font-size:30px;
+margin-bottom:18px;
+}
+
+footer p{
+color:#d5d5d5;
+line-height:2;
+}
+
+@media(max-width:900px){
+
+header{
+padding:25px;
+flex-direction:column;
+gap:20px;
+}
+
+.hero h2{
+font-size:42px;
+}
+
+.verify-wrapper{
+padding:35px 25px;
+}
+
+.input-box{
+flex-direction:column;
+}
+
+.verify-btn{
+width:100%;
+height:60px;
+}
+
+.student-name h1{
+font-size:38px;
+}
+
+.student-name h3{
+font-size:24px;
+}
+
+.result-content{
+padding:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+<div class="logo-text">
+<h1>The MCS Institute</h1>
+<p>UNITED KINGDOM</p>
+</div>
+
+</div>
+
+<nav>
+<a href="#">Verify Certificate</a>
+<a href="#">Student Records</a>
+<a href="#">Accreditations</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Official Certification Verification Portal</h2>
+
+<p>
+Verify the authenticity and institutional validity of an officially issued professional certification from The MCS Institute, United Kingdom.
+Enter the certificate number or student ID below to access the official training completion record.
+</p>
+
+</section>
+
+<div class="verify-wrapper">
+
+<div class="verify-title">
+
+<h3>Certificate Verification</h3>
+
+<p>
+Enter your certificate number or student ID exactly as issued by the institution.
+</p>
+
+</div>
+
+<div class="input-box">
+
+<input
+type="text"
+id="verifyInput"
+placeholder="Student ID"
+/>
+
+<button class="verify-btn" onclick="verifyCertificate()">
+Verify Now
+</button>
+
+</div>
+
+<div class="error-box" id="errorBox">
+Certificate record not found. Please verify the entered code and try again.
+</div>
+
+<div class="result" id="resultBox">
+
+<div class="result-top">
+
+<h2>VERIFIED & AUTHENTIC</h2>
+
+<p>OFFICIAL INSTITUTIONAL RECORD CONFIRMED</p>
+
+</div>
+
+<div class="result-content">
+
+<div class="student-name">
+
+<h1>Karim Abdelrahim Mohamed</h1>
+
+<h3>
+Advanced Professional Certificate<br>
+in Cyber Threat Intelligence & Defense
+</h3>
+
+<span>
+Successfully completed and officially awarded by The MCS Institute – United Kingdom
+</span>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<small>Completion Status</small>
+<h4>Successfully Completed</h4>
+</div>
+
+<div class="card">
+<small>Final Grade</small>
+<h4>Distinction</h4>
+</div>
+
+<div class="card">
+<small>Training Duration</small>
+<h4>60 Hours</h4>
+</div>
+
+<div class="card">
+<small>Issue Date</small>
+<h4>15 May 2026</h4>
+</div>
+
+<div class="card">
+<small>Student ID</small>
+<h4>MCS-UK-26-784193</h4>
+</div>
+
+<div class="card">
+<small>Certificate Number</small>
+<h4>MCS/SC/2026/051526</h4>
+</div>
+
+<div class="card">
+<small>Institution</small>
+<h4>The MCS Institute – United Kingdom</h4>
+</div>
+
+<div class="card">
+<small>Verification Hash</small>
+<h4>SHA256-MCS-UK-2026-8F2C91</h4>
+</div>
+
+</div>
+
+<div class="success-box">
+
+<strong>Official Verification Statement:</strong><br>
+
+This professional certification has been successfully verified within the institutional records system of The MCS Institute, United Kingdom.
+The participant has completed all required cybersecurity training modules, assessments, and practical exercises associated with the Advanced Professional Certificate in Cyber Threat Intelligence & Defense.
+
+<br><br>
+
+The certification is currently valid and recognized within the institute’s professional training framework.
+
+<a href="https://www.ucl.ac.uk/" target="_blank" class="go-btn">
+Go To University
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>The MCS Institute</h3>
+
+<p>
+1 Portland Place, London, W1B 1PN, United Kingdom
+</p>
+
+<p>
+support@mcsuk.org
+</p>
+
+<p>
+© 2023 The MCS Institute — All Rights Reserved
+</p>
+
+</footer>
+
+<script>
+
+function verifyCertificate(){
+
+let input =
+document.getElementById("verifyInput").value.trim();
+
+let result =
+document.getElementById("resultBox");
+
+let error =
+document.getElementById("errorBox");
+
+let validCodes = [
+"MCS/SC/2026/051526",
+"MCS-UK-26-784193"
+];
+
+if(validCodes.includes(input)){
+
+error.style.display = "none";
+
+result.style.display = "block";
+
+window.scrollTo({
+top:result.offsetTop - 40,
+behavior:"smooth"
+});
+
+}else{
+
+result.style.display = "none";
+
+error.style.display = "block";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
